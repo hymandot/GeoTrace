@@ -2,12 +2,14 @@
 
 GeoTrace is an offline desktop application for inspecting and correcting regional GPS tracks. It plots original and estimated trajectories in a local metric coordinate system, flags suspect observations and recording gaps, and exports estimates with their correction metadata. It uses a constant-velocity Kalman filter and optional Rauch–Tung–Striebel (RTS) smoothing. Corrected positions are estimates. Measuring real-world accuracy requires independent reference data.
 
+Maintained by [HymanCodes](https://github.com/hymandot).
+
 ## Start on Windows
 
 1. Download `GeoTrace-Windows-x64.zip` from [GitHub Releases](https://github.com/hymandot/GeoTrace/releases) and extract it completely. For a development build, download the `GeoTrace-Windows-x64` artifact from a successful [workflow run](https://github.com/hymandot/GeoTrace/actions) and extract the enclosed ZIP.
 2. Open the `GeoTrace` folder and run `GeoTrace.exe`. Keep the executable and its supporting files together.
 3. Inspect the built-in synthetic Harbor loop, or drop in a GPX or CSV track. Choose a motion profile, adjust the settings if needed, and select **Run correction**.
-4. Use the layer toggles and **Fit view** to compare paths. Scroll to zoom, drag to pan, and select the anomaly tab or plotted markers to inspect observations.
+4. Use the layer toggles and **Fit view** to compare paths. Scroll to zoom or drag to pan. To inspect an observation, select a plotted marker or use the arrow keys to move through the **Anomalies** table.
 5. Select **Export results** to save GPX, CSV, or a printable HTML report. Open the HTML with a local browser to print or save to PDF.
 
 The extracted bundle runs on Windows x86-64 with no Python installation, developer tools, account, or internet connection. Windows 10/11 x86-64 is the primary target. The workflow tests Windows on the native GitHub Actions runner. Check [the build and validation status](docs/VALIDATION.md) before relying on a particular build.
