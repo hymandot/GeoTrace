@@ -1,16 +1,19 @@
 # GeoTrace
 
-GeoTrace is an offline desktop application for inspecting and correcting regional GPS tracks. It plots original and estimated trajectories in a local metric coordinate system, flags suspect observations and recording gaps, and exports estimates with their correction metadata. It uses a constant-velocity Kalman filter and optional Rauch–Tung–Striebel (RTS) smoothing. Corrected positions are estimates. Measuring real-world accuracy requires independent reference data.
+GeoTrace is a desktop app for inspecting noisy or incomplete GPS tracks. It compares the recorded path with a constant-velocity Kalman estimate, optionally smooths the estimate with Rauch–Tung–Striebel (RTS), and lets you inspect outliers and gaps before exporting. Processing stays on your computer.
 
-## Start on Windows
+[Download for Windows](https://github.com/hymandot/GeoTrace/releases/latest) · [Sample tracks](examples) · [Validation results](docs/VALIDATION.md)
 
-1. Download `GeoTrace-Windows-x64.zip` from [GitHub Releases](https://github.com/hymandot/GeoTrace/releases) and extract it completely. For a development build, download the `GeoTrace-Windows-x64` artifact from a successful [workflow run](https://github.com/hymandot/GeoTrace/actions) and extract the enclosed ZIP.
-2. Open the `GeoTrace` folder and run `GeoTrace.exe`. Keep the executable and its supporting files together.
-3. Inspect the built-in synthetic Harbor loop, or drop in a GPX or CSV track. Choose a motion profile, adjust the settings if needed, and select **Run correction**.
-4. Use the layer toggles and **Fit view** to compare paths. Scroll to zoom, drag to pan, and select the anomaly tab or plotted markers to inspect observations.
-5. Select **Export results** to save GPX, CSV, or a printable HTML report. Open the HTML with a local browser to print or save to PDF.
+![Original and estimated paths with flagged samples on the synthetic Harbor loop](docs/geotrace.png)
 
-The extracted bundle runs on Windows x86-64 with no Python installation, developer tools, account, or internet connection. Windows 10/11 x86-64 is the primary target. The workflow tests Windows on the native GitHub Actions runner. Check [the build and validation status](docs/VALIDATION.md) before relying on a particular build.
+## Inspect a track
+
+1. Extract `GeoTrace-Windows-x64.zip` and open `GeoTrace/GeoTrace.exe`. Keep the supporting files beside it. The bundle includes Python and Qt.
+2. Try the built-in Harbor loop or drop in a GPX or CSV. Choose a motion profile, then select **Run correction**.
+3. Toggle the original and corrected layers to compare them. Use the anomaly table or plot markers to inspect individual observations.
+4. Select **Export results** for GPX, CSV, or a standalone HTML report you can print.
+
+The portable bundle targets Windows x86-64. Use the [workflow artifacts](https://github.com/hymandot/GeoTrace/actions/workflows/ci.yml) for development builds or run from source on Linux.
 
 ## Import formats
 
@@ -27,7 +30,7 @@ timestamp,latitude,longitude,segment
 2025-04-11T12:00:50Z,37.807080,-122.426920,B
 ```
 
-## Interpret and export results
+## Read the estimates
 
 A high original interval speed can arise from measurement noise, especially at short sampling intervals. The displayed anomaly labels distinguish high speed, an isolated jump, stationary jitter, innovation rejection, a recording gap, a missing position, and an estimator restart. A sample can have several labels. The trajectory view shows flags on available positions and diamonds at recording gap endpoints. The anomaly table also includes observations without coordinates.
 
@@ -35,7 +38,7 @@ A high original interval speed can arise from measurement noise, especially at s
 
 CSV export includes every timestamp, source segment and row number, original coordinates, analysis segment, sample status, flags, squared innovation distance, and east/north estimated state velocities where available. Settings and version are in the first data row. GPX 1.1 exports available estimates as track points, breaks segments at discontinuities, and uses extensions in `urn:geotrace:correction:1` for settings and per-point metadata. A timestamp with no estimate has no GPX point. GPX readers normally display the track even if they ignore extensions. GeoTrace imports the canonical coordinates of a reimported export. Keep the original file if you want to rerun analysis on its original coordinates.
 
-See [the technical paper](TECHNICAL_PAPER.md) for formulas, experimental results and limits. [Validation details](docs/VALIDATION.md) include acceptance criteria and measurements.
+On the [96 synthetic scenarios](docs/VALIDATION.md), median position RMSE was 8.112 m for raw samples and 1.310 m after smoothing. Some clean, sharp turns got worse. The [technical paper](TECHNICAL_PAPER.md) describes the test conditions and limits. Real-world accuracy requires an independent reference track.
 
 ## Architecture
 
@@ -81,4 +84,5 @@ OPENBLAS_NUM_THREADS=1 python -m scripts.benchmark --out docs/benchmark-rts.json
 OPENBLAS_NUM_THREADS=1 python -m scripts.benchmark --no-smoothing --out docs/benchmark-kalman.json
 ```
 
-Run these commands from the repository root. You can pass a track as a command-line argument, for example `python -m geotrace examples/straight-2mps.gpx`. For a native Linux bundle, install `requirements-build.txt` and run `python -m scripts.package_app` on Linux. For Windows packaging, run the same script on Windows or use the included workflow. See [the MIT license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+Run these commands from the repository root. You can pass a track as a command-line argument, for example `python -m geotrace examples/straight-2mps.gpx`. For a native Linux bundle, install `requirements-build.txt` and run `python -m scripts.package_app` on Linux. For Windows packaging, run the same script on Windows or use the included workflow.
+[MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

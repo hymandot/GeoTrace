@@ -52,7 +52,7 @@ See [forward benchmark JSON](benchmark-kalman.json) and [RTS benchmark JSON](ben
 | Bounded workload and valid exports | Passed | 60,000-point benchmark ran with a 4 GiB process limit. Maximum-count exported GPX and CSV reimported. GPX passed schema validation. |
 | Source, examples, papers, license and workflow | Passed | Source tree contains pinned requirements, synthetic datasets and generator, README, technical paper, MIT license, dependency notices and Linux/Windows jobs. Workflow passed actionlint. |
 | Frozen Linux application startup | Passed | Native PyInstaller bundle started with the offscreen Qt plugin and corrected its bundled Harbor loop. |
-| Native Windows tests and portable ZIP | Passed | The Windows Server 2022 x86-64 runner passed the test suite, packaged GeoTrace and smoke-tested the executable after ZIP extraction. [GitHub Actions run](https://github.com/hymandot/GeoTrace/actions/runs/47888530698) |
+| Native Windows tests and portable ZIP | Passed | The Windows x86-64 runner on the maintenance branch passed the tests, packaged the application, and smoke-tested the extracted ZIP. [GitHub Actions run](https://github.com/hymandot/GeoTrace/actions/runs/48117699840) |
 | End-to-end operation on a 4 GB Windows PC | Unverified | Linux numerical performance was measured under a per-process limit. A Windows hardware run is still needed. |
 | Real GPS accuracy against an independent reference | Unverified | Validation used synthetic ground truth. |
 
