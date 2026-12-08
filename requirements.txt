@@ -1,0 +1,8 @@
+certifi==2025.11.12
+defusedxml==0.7.1
+numpy==2.2.6
+pyproj==3.7.1
+PySide6-Essentials==6.8.3
+pyqtgraph==0.13.7
+scipy==1.15.3
+shiboken6==6.8.3
