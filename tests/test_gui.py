@@ -68,8 +68,14 @@ class GuiTests(unittest.TestCase):
 
         self.window.tab_buttons[1].click()
         self.assertEqual(self.window.details.currentIndex(), 1)
-        self.window.describe_sample(self.window.anomalies.rows[0])
-        self.assertIn("Sample", self.window.status.text())
+        table = self.window.details.currentWidget()
+        self.assertEqual(table.accessibleName(), "Track anomalies")
+        table.setCurrentIndex(self.window.anomalies.index(0, 0))
+        QtTest.QTest.keyClick(table, QtCore.Qt.Key.Key_Down)
+        index = table.currentIndex()
+        self.assertEqual(index.row(), 1)
+        sample = self.window.result.track.samples[self.window.anomalies.rows[index.row()]]
+        self.assertIn(f"Sample {sample.source_row} ·", self.window.status.text())
         self.window.charts.set_layer("raw", False)
         self.assertFalse(self.window.charts.raw_route.isVisible())
         self.window.charts.fit()

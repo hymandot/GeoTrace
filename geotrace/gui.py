@@ -480,13 +480,14 @@ class Window(Q.QMainWindow):
         self.anomalies = AnomalyTable(self)
         table = Q.QTableView()
         table.setModel(self.anomalies)
+        table.setAccessibleName("Track anomalies")
         table.setSelectionBehavior(Q.QAbstractItemView.SelectionBehavior.SelectRows)
         table.setAlternatingRowColors(True)
         table.verticalHeader().setVisible(False)
         header = table.horizontalHeader()
         header.setSectionResizeMode(Q.QHeaderView.ResizeMode.ResizeToContents)
         header.setSectionResizeMode(2, Q.QHeaderView.ResizeMode.Stretch)
-        table.clicked.connect(lambda index: self.describe_sample(self.anomalies.rows[index.row()]))
+        table.selectionModel().currentRowChanged.connect(self.describe_anomaly)
         self.details.addWidget(table)
         details_layout.addLayout(tabs)
         details_layout.addWidget(self.details, 1)
@@ -694,6 +695,11 @@ class Window(Q.QMainWindow):
     def marker_clicked(self, item, points, event):
         if points:
             self.describe_sample(points[0].data())
+
+    @QtCore.Slot(QtCore.QModelIndex)
+    def describe_anomaly(self, index):
+        if index.isValid():
+            self.describe_sample(self.anomalies.rows[index.row()])
 
     def describe_sample(self, i):
         if self.result is not None:
