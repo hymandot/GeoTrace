@@ -488,6 +488,7 @@ class Window(Q.QMainWindow):
         header.setSectionResizeMode(Q.QHeaderView.ResizeMode.ResizeToContents)
         header.setSectionResizeMode(2, Q.QHeaderView.ResizeMode.Stretch)
         table.selectionModel().currentRowChanged.connect(self.describe_anomaly)
+        table.clicked.connect(self.describe_anomaly)
         self.details.addWidget(table)
         details_layout.addLayout(tabs)
         details_layout.addWidget(self.details, 1)
