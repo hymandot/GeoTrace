@@ -29,7 +29,7 @@ The gate flagged 212 of 22,656 scored ordinary observations (0.936%) and all 96 
 
 The full values, including signed distance error and evaluated sample counts, are in [experiment-results.csv](experiment-results.csv). See [the technical paper](../TECHNICAL_PAPER.md) for formulas, test conditions and real-world limitations.
 
-## Performance in Codex Cloud
+## Linux performance measurements
 
 Measured with CPython 3.12.14 on Linux x86-64 on an Intel Xeon Platinum 8370C Cloud instance. Each row reflects three runs in one process with `OPENBLAS_NUM_THREADS=1` and a 4 GiB process virtual-memory limit. Runtime covers projection preparation, estimation and statistics on 60,000 irregular observations. Peak RSS includes the Python process and synthetic data generation. These measurements exclude the GUI and file I/O.
 

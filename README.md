@@ -37,6 +37,10 @@ CSV export includes every timestamp, source segment and row number, original coo
 
 See [the technical paper](TECHNICAL_PAPER.md) for formulas, experimental results and limits. [Validation details](docs/VALIDATION.md) include acceptance criteria and measurements.
 
+## Architecture
+
+[`geotrace/files.py`](geotrace/files.py) reads tracks and writes exports. [`geotrace/geo.py`](geotrace/geo.py) maps WGS 84 positions into a local plane. [`geotrace/kalman.py`](geotrace/kalman.py) implements the estimator. [`geotrace/analysis.py`](geotrace/analysis.py) connects it to gap handling, anomaly classification, and optional smoothing. The PySide6 desktop in [`geotrace/gui.py`](geotrace/gui.py) displays the results.
+
 ## Run or build from source
 
 Use CPython 3.12 x86-64. The workflow uses 3.12.10 and the requirement files pin Python packages and build tooling. Linux source runs require Qt’s usual platform libraries for an X11 or Wayland desktop. Headless checks use Qt’s offscreen plugin.
